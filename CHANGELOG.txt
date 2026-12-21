@@ -1,0 +1,40 @@
+Blindblock - Changelog
+A Blankblock-based audiogame, developed by Sara DS.
+
+The newest version is first.
+
+
+Version 1.1 - December 21, 2026
+
+New:
+- The main menu now has an entry that says "This game was developed by Sara DS". For now it does nothing when you press it.
+- This changelog, in English (CHANGELOG.txt) and in Spanish (CAMBIOS.txt).
+- The credits now thank Chopin and Dhegwork-adakly for testing the game and giving feedback.
+
+Changed:
+- The download no longer includes the docs folder, which was technical information for developers. Everything a player needs is in the README and in the quick help (Control and F1).
+
+
+Version 1.0 - December 2026
+
+First complete version.
+
+Playing alone:
+- Five board sizes: beginner (3 by 3), intermediate (9 by 9), advanced (12 by 12), expert (20 by 20) and master (32 by 32).
+- Every sound and every message is spoken by your screen reader. A visual mode is also available.
+- Save in five slots and load a saved game once, local records for each difficulty, and a quick help on Control and F1.
+- Quit confirmation: if you choose Quit from the menu, Enter confirms.
+- The victory or defeat sound is cut as soon as you press a key on the result menu.
+
+Playing online, one against one:
+- One player creates a room and the other joins by typing its address. It works on the same computer, in the same house, or over a private network such as Radmin.
+- Both players get the same board and the first to clear it wins. A rematch can be requested at the end.
+- Warnings about your rival's progress at 75, 50, 25, 10, 5 and 1 percent, as sound, speech, both or none.
+- If the connection drops in the middle of a race, the game tries to reconnect by itself for about 55 seconds. Your rival keeps playing and is told what happened.
+- Surrendering asks a yes or no question first, with No preselected.
+- A wizard explains and sets up the Windows firewall permission the first time you create a room.
+- The game warns you when an antivirus or firewall from another brand (for example Norton) is running, since it can block the connection even when Windows allows it.
+
+Other:
+- Portable download: unzip it anywhere and play. Your settings, games and records stay in the userdata folder.
+- Simple protection against cheat tools in single player games.

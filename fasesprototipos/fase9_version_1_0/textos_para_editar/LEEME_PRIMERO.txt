@@ -1,0 +1,42 @@
+TEXTOS PARA EDITAR
+
+Esta carpeta junta, en un solo lugar, todo lo que puedes revisar o parafrasear. No dupliqué los documentos: los que ya son archivos de texto se editan donde estan, para que no haya dos copias. Las rutas son relativas a la carpeta del proyecto.
+
+1. AYUDA RAPIDA (la que se oye con Control F1 dentro del juego)
+   Archivos en esta carpeta: AYUDA_RAPIDA_es.txt y AYUDA_RAPIDA_en.txt
+   Editas el texto debajo de cada etiqueta entre corchetes, sin cambiar las etiquetas.
+   Para que el juego use tus cambios hay que ejecutar, desde la carpeta del proyecto:
+       .venv\Scripts\python.exe tools\ayuda_texto.py importar
+   Si falta una etiqueta o queda vacía, avisa y no cambia nada. Tambien puedes pedirme que lo importe yo.
+   Son 11 textos por idioma: titulo, secciones 1 a 8, fin y salir.
+
+2. LO QUE LEEN LOS JUGADORES (conviene que digan lo mismo, hoy se repiten)
+   README.md          inglés. Secciones: How to play, Difficulties, Points, Keys, Playing online, Saving and loading, Records, Options, Cheating, If something goes wrong, Credits.
+   LEEME.md           español, mismas secciones que el README.
+   docs/TECLAS.md     lista de teclas. Repite la sección Teclas del LEEME y la ayuda rápida.
+   docs/ONLINE_GUIA.md   cómo conectarse en línea, Radmin, permiso del cortafuegos. Repite la sección Jugar en línea del LEEME.
+   docs/CATALOGO_SONIDOS.md   qué sonido es cada archivo. Sirve para quien quiera cambiar sonidos.
+
+3. SOLO PARA QUIEN PROGRAMA (para tu clase; no hace falta que lo lean los jugadores)
+   docs/DISENO.md          decisiones de diseño, reglas, puntuación, fases.
+   docs/ONLINE_PROTOCOLO.md   cómo se hablan el servidor y el cliente.
+   fasesprototipos/LEEME.md y cada LEEME_FASE.md dentro de las carpetas de fase.
+
+4. TEXTOS QUE SE OYEN EN EL JUEGO (menus, avisos, mensajes)
+   locales/es.json y locales/en.json. Son mas de 200 textos con claves tecnicas; editarlos a mano es delicado.
+   Si quieres cambiar alguno, dime cuáles y los cambio yo.
+
+REDUNDANCIAS QUE VI (para decidir qué se queda dónde)
+   - Las teclas aparecen en cuatro sitios: ayuda rápida, sección Teclas del LEEME y del README, y docs/TECLAS.md.
+   - La explicación de cómo se juega aparece en la ayuda rápida, en el LEEME/README y en docs/DISENO.md.
+   - Jugar en línea aparece en el LEEME/README y con más detalle en docs/ONLINE_GUIA.md.
+   - Los créditos de música están en el README y en el LEEME.
+
+IDEA PARA ORDENARLO (solo una propuesta)
+   - README y LEEME: qué es, cómo se juega en pocas lineas, enlace a las teclas y a la guia en línea, créditos.
+   - docs/TECLAS.md: la única lista completa de teclas.
+   - docs/ONLINE_GUIA.md: la única explicación de jugar en línea.
+   - Ayuda rápida: un resumen breve que no intenta decirlo todo.
+
+SOBRE LOS CREDITOS DE LA MUSICA
+   Como no se encontró el autor, conviene decirlo con sinceridad, por ejemplo: "Música: de autor desconocido, tomada de otros juegos de audio; si eres su autor o sabes quién es, escríbeme para dar el crédito o retirarla". Evita escribir que es de uso libre mientras no se pueda comprobar. Si prefieres no depender de eso, la música se puede cambiar por otra con licencia clara: solo hay que reemplazar assets/music/menumusic.ogg y gamemusic.ogg (y assets/sounds/pausemusic.ogg).

@@ -1,0 +1,30 @@
+Blindblock - Registro de actualizaciones (para quien programa)
+
+Este archivo NO viaja en el zip. Es el diario técnico de cada versión: qué se tocó, dónde, y cómo se comprobó.
+Lo que ven los jugadores está en CHANGELOG.txt (inglés) y CAMBIOS.txt (español), que sí viajan en el zip.
+
+Cómo anotar una versión nueva:
+1. Subir el número en src/blindblock/__init__.py y en tools/build_cxfreeze.py (version) y el nombre del zip.
+2. Anotar aquí lo técnico y en CHANGELOG.txt y CAMBIOS.txt lo que le importa a quien juega.
+3. Pasar las pruebas:  .venv\Scripts\python.exe -m unittest discover -s tests
+4. Empaquetar:  .venv\Scripts\python.exe tools\build_cxfreeze.py
+
+
+Versión 1.1.0 - 21 de diciembre de 2026
+- Menú principal: nuevo ítem de autoría (clave menu.main.author, antes de Salir). Sin acción por ahora; la intención es que más adelante abra la web de la autora. Archivos: game/screens.py, locales/es.json y en.json.
+- Créditos de README.md y LEEME.md: línea de desarrollo y agradecimiento a Chopin y Dhegwork-adakly por probar el juego.
+- Empaquetado: la carpeta docs ya no se copia al paquete (NEXT_TO_EXE en tools/build_cxfreeze.py). Se añaden CHANGELOG.txt y CAMBIOS.txt. Se quitaron las referencias a docs/ del LEEME y de LEEME_PRIMERO.txt.
+- Empaquetado: se excluyen pygame.docs, pygame.examples y pygame.tests (cientos de archivos de la librería que el juego no usa). El zip pasó de 1295 a 892 archivos y de 55 a 50 MB; menos archivos para que el antivirus revise.
+- Pruebas: 373. Autoprueba del paquete y arranque del programa final comprobados.
+- Versión 1.1.0. Zip: dist_cx/Blindblock-1.1.zip.
+
+
+Versión 1.0.0 - diciembre de 2026
+- Reconexión en línea (net/match.py disconnect y resume, net/server.py, net/client.py, game/online.py). Espera de 60 segundos en plena carrera; secreto de 128 bits por jugador. Detalle en ONLINE_PROTOCOLO.md.
+- Se quitó el modo de desarrollo (--dev).
+- Aviso de antivirus o cortafuegos de otra marca (net/addresses.py security_software).
+- Rendición con pregunta de sí o no (SurrenderMenu).
+- Confirmación de salida con Enter si se eligió Salir a propósito; el sonido de victoria se corta con la primera tecla del menú de resultado.
+- Empaquetado con cx_Freeze (tools/build_cxfreeze.py); se abandonó PyInstaller por los falsos positivos de antivirus.
+- Asistente del cortafuegos recomienda "todas las redes" para Radmin.
+- Anteriores (fases 0 a 8): ver fasesprototipos/ y docs/DISENO.md.

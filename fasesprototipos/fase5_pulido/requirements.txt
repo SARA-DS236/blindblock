@@ -1,0 +1,5 @@
+accessible-output2==0.17
+pygame-ce==2.5.8
+soundfile==0.14.0
+numpy==2.5.5
+psutil==7.2.2

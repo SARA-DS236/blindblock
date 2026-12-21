@@ -1,0 +1,52 @@
+# Blindblock
+
+Un audiojuego de puzzle basado en Blankblock (Lighttech Interactive, 2006). Se juega solo con el oído y el teclado, con el lector de pantalla (NVDA) leyendo todos los menús y avisos. También tiene un modo visual para quien ve.
+
+## Cómo se juega
+El tablero es un cuadrado lleno de piezas con un único hueco. Tu objetivo es dejar **una sola pieza**.
+
+- **Saltar:** selecciona una pieza con Espacio, ve a un hueco que esté a dos casillas en línea recta (horizontal o vertical) con una pieza en medio, y pulsa Espacio. La pieza del medio desaparece. No valen diagonales ni saltos más largos.
+- **Desplazar:** con Enter sobre una pieza y una flecha, la mueves una casilla a un hueco vecino. Cuesta puntos. Escape cancela.
+- **Coordenadas:** x,y como en un plano. La casilla 1,1 está abajo a la izquierda; x crece hacia la derecha e y hacia arriba. Al empezar apareces justo sobre el hueco.
+- **Tablero muerto:** si no quedan saltos y no te alcanzan los puntos para desplazar, pierdes. Un tablero muerto no genera récord.
+
+## Dificultades
+Principiante 3 por 3, intermedio 9 por 9, avanzado 12 por 12, experto 20 por 20 y maestro 32 por 32. El hueco aparece en un lugar al azar, y el juego evita repetirlo en partidas seguidas.
+
+## Puntos
+- Cada pieza eliminada da 10.
+- Dejar vacía una fila o una columna da un bono (el mismo para ambas, una vez por línea): 5 en principiante e intermedio, 6 en avanzado, 10 en experto y 16 en maestro.
+- Un desplazamiento cuesta 10 puntos en principiante, 40 en intermedio y avanzado, 50 en experto y 60 en maestro. Cada desplazamiento ya hecho encarece el siguiente: un 100 % del costo base en principiante (10, 20, 30...) y un 25 % en las demás.
+- Al ganar sumas 5 puntos por cada pieza con la que empezó el tablero, más un bono de tiempo que empieza en 2 puntos por pieza y baja 1 cada 5 segundos.
+
+## Teclas
+Están todas en `docs/TECLAS.md`. Las principales:
+- Flechas: moverse. Ctrl y flechas: ir al borde.
+- Espacio: seleccionar y soltar. Enter y una flecha: desplazar. Escape: quitar la selección, o salir.
+- O: coordenadas. T: tiempo. S: puntos. B: porcentaje despejado. C y R: escanear columna y fila. X: qué pieza está seleccionada. G: ir a ella. V: anunciar coordenadas al moverse. H: récord. P: pausa. F5: guardar.
+- F1 a F4 y F6 con F7: volumen de la música. Shift con F6 y F7: volumen de los efectos.
+- Ctrl y F1: ayuda rápida. Enter pasa a la siguiente sección, Retroceso vuelve, R repite y Escape sale.
+
+## Guardar y cargar
+Hay 5 ranuras. Se guarda con F5 o al salir de la partida con Escape. **Una posición solo se puede cargar una vez**: al cargarla se borra la ranura y no se puede volver a guardar tal cual hasta que hagas una jugada. Guardar una posición que ya está en otra ranura reemplaza esa copia. Esto evita repetir un mismo punto sin límite.
+
+## Récords
+Se guardan los 10 mejores de cada dificultad, solo con partidas ganadas y solo en tu computadora. El nombre se escribe en Opciones.
+
+## Opciones
+Idioma (inglés o español), voz del lector, anunciar coordenadas, volúmenes, modo visual, avisos del rival (para el modo en línea) y nombre del jugador.
+
+## Trampas
+Si se detecta una herramienta como Cheat Engine mientras juegas, el juego avisa y se cierra. También se vigila que el puntaje no sea editado. Es una medida simple; en el modo en línea el servidor valida cada jugada.
+
+## Si algo falla
+- Si el lector no habla, comprueba que NVDA esté abierto antes de iniciar el juego.
+- Si hay un error inesperado, el juego lo dice en voz alta y guarda los detalles en `userdata/crash.log`.
+- Tus opciones, partidas y récords están en la carpeta `userdata`. Si editas esos archivos a mano, el juego los detecta y los ignora.
+
+## Créditos
+- Idea original: Blankblock, de Lighttech Interactive (2006), idea de Robert Osztolykan.
+- Esta versión, Blindblock, es una reimplementación nueva.
+- Motor de audio: OpenAL Soft (incluido, LGPL).
+- Librerías: pygame-ce, accessible_output2, soundfile, numpy y psutil.
+- Música: RS Games [por confirmar: no se encontraron los créditos exactos].

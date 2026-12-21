@@ -1,0 +1,185 @@
+"""Dibujo procedural del modo visual. Todo se dibuja por código, sin imágenes.
+Colores elegidos para contraste alto (WCAG): texto blanco sobre azul muy oscuro,
+elemento seleccionado en negro sobre amarillo, y además marcado con ">" para no depender del color."""
+import pygame
+
+BG = (16, 24, 32)
+TEXT = (255, 255, 255)
+TITLE = (255, 213, 74)
+SEL_BG = (255, 213, 74)
+SEL_TEXT = (0, 0, 0)
+
+_fonts = {}
+
+
+def font(size):
+    if size not in _fonts:
+        _fonts[size] = pygame.font.SysFont("segoeui,arial,verdana", size)
+    return _fonts[size]
+
+
+def wrap(text, fnt, width):
+    lines, line = [], ""
+    for word in text.split():
+        trial = (line + " " + word).strip()
+        if fnt.size(trial)[0] <= width or not line:
+            line = trial
+        else:
+            lines.append(line)
+            line = word
+    if line:
+        lines.append(line)
+    return lines or [""]
+
+
+def draw_menu(app, surface, title, items, selected):
+    w, h = surface.get_size()
+    if not app.settings["visual_mode"]:
+        surface.fill((0, 0, 0))
+        f = font(max(18, h // 28))
+        for i, line in enumerate(wrap(app.t("visual.off_text"), f, w - 40)):
+            surface.blit(f.render(line, True, TEXT), (20, 20 + i * f.get_linesize()))
+        return
+    surface.fill(BG)
+    margin = w // 20
+    title_font = font(max(24, h // 14))
+    y = margin // 2
+    for line in wrap(title, title_font, w - 2 * margin):
+        surface.blit(title_font.render(line, True, TITLE), (margin, y))
+        y += title_font.get_linesize()
+    y += margin // 3
+    item_font = font(max(22, h // 18))
+    row = int(item_font.get_linesize() * 1.35)
+    visible = max(1, (h - y - margin) // row)
+    first = max(0, min(selected - visible // 2, len(items) - visible))
+    for i in range(first, min(len(items), first + visible)):
+        rect = pygame.Rect(margin, y, w - 2 * margin, row - 4)
+        if i == selected:
+            pygame.draw.rect(surface, SEL_BG, rect, border_radius=6)
+            color, label = SEL_TEXT, "> " + items[i]
+        else:
+            color, label = TEXT, "   " + items[i]
+        surface.blit(item_font.render(label, True, color), (rect.x + 8, rect.y + (rect.h - item_font.get_height()) // 2))
+        y += row
+
+
+# ---------- tablero ----------
+CELL_BG = (38, 50, 64)
+CELL_LINE = (110, 130, 150)
+PIECE = (255, 190, 60)
+PIECE_EDGE = (0, 0, 0)
+CURSOR = (0, 229, 255)
+SELECT_RING = (255, 255, 255)
+MIN_CELL = 40            # casilla mínima: los tableros grandes muestran una porción que sigue al cursor
+
+
+def _draw_plain_notice(app, surface):
+    w, h = surface.get_size()
+    surface.fill((0, 0, 0))
+    f = font(max(18, h // 28))
+    for i, line in enumerate(wrap(app.t("visual.off_text"), f, w - 40)):
+        surface.blit(f.render(line, True, TEXT), (20, 20 + i * f.get_linesize()))
+
+
+def _mmss(seconds):
+    m, s = divmod(int(seconds), 60)
+    return f"{m}:{s:02d}"
+
+
+def _hud_lines(app, scr):
+    g = scr.game
+    lines = [" | ".join([
+        app.t("difficulty." + scr.difficulty),
+        app.t("hud.score", v=g.score),
+        app.t("hud.time", v=_mmss(g.elapsed())),
+        app.t("hud.pieces", v=g.pieces),
+        app.t("hud.shift_cost", v=g.shift_cost),
+    ])]
+    status = [app.t("hud.position", x=scr.cursor[0], y=scr.cursor[1])]
+    if g.selected:
+        status.append(app.t("hud.selected", x=g.selected[0], y=g.selected[1]))
+    if scr.shift_mode:
+        status.append(app.t("hud.shift"))
+    if scr.state == "paused":
+        status.append(app.t("hud.paused"))
+    lines.append(" | ".join(status))
+    return lines
+
+
+def draw_game(app, surface, scr):
+    if not app.settings["visual_mode"]:
+        _draw_plain_notice(app, surface)
+        return
+    w, h = surface.get_size()
+    surface.fill(BG)
+    margin = max(10, w // 60)
+    hud_font = font(max(18, h // 30))
+    if scr.game is None:
+        surface.blit(hud_font.render(app.t("hud.loading"), True, TEXT), (margin, margin))
+        return
+    g, n = scr.game, scr.game.board.size
+    y = margin
+    for line in _hud_lines(app, scr):
+        for part in wrap(line, hud_font, w - 2 * margin):
+            surface.blit(hud_font.render(part, True, TITLE if scr.state == "paused" else TEXT), (margin, y))
+            y += hud_font.get_linesize()
+    label_font = font(max(12, h // 50))
+    label_w, label_h = label_font.size("00")[0] + 6, label_font.get_linesize() + 4
+    area_x, area_y = margin + label_w, y + margin // 2
+    area_w, area_h = w - area_x - margin, h - area_y - margin - label_h
+    cell = min(area_w // n, area_h // n, 90)
+    if cell < MIN_CELL:
+        cell = MIN_CELL
+    cols, rows = min(n, max(1, area_w // cell)), min(n, max(1, area_h // cell))
+    cx, cy = scr.cursor
+    x0 = max(1, min(n - cols + 1, cx - cols // 2))
+    y0 = max(1, min(n - rows + 1, cy - rows // 2))
+    bottom = area_y + rows * cell
+    for i in range(cols):
+        for j in range(rows):
+            gx, gy = x0 + i, y0 + j
+            rect = pygame.Rect(area_x + i * cell, bottom - (j + 1) * cell, cell, cell)
+            pygame.draw.rect(surface, CELL_BG, rect.inflate(-2, -2))
+            pygame.draw.rect(surface, CELL_LINE, rect.inflate(-2, -2), 1)
+            center = rect.center
+            if g.board.has_piece(gx, gy):
+                pygame.draw.circle(surface, PIECE, center, int(cell * 0.34))
+                pygame.draw.circle(surface, PIECE_EDGE, center, int(cell * 0.34), 2)
+            else:
+                pygame.draw.circle(surface, CELL_LINE, center, max(2, int(cell * 0.06)))
+            if g.selected == (gx, gy):
+                # Anillo grueso y rombo: se distingue por forma, no solo por color.
+                pygame.draw.circle(surface, SELECT_RING, center, int(cell * 0.43), max(3, cell // 14))
+                r = int(cell * 0.14)
+                pygame.draw.polygon(surface, PIECE_EDGE, [(center[0], center[1] - r), (center[0] + r, center[1]),
+                                                          (center[0], center[1] + r), (center[0] - r, center[1])])
+            if (gx, gy) == scr.cursor:
+                pygame.draw.rect(surface, CURSOR, rect.inflate(-2, -2), max(3, cell // 12))
+    for i in range(cols):
+        txt = label_font.render(str(x0 + i), True, TEXT)
+        surface.blit(txt, (area_x + i * cell + (cell - txt.get_width()) // 2, bottom + 2))
+    for j in range(rows):
+        txt = label_font.render(str(y0 + j), True, TEXT)
+        surface.blit(txt, (area_x - txt.get_width() - 4, bottom - (j + 1) * cell + (cell - txt.get_height()) // 2))
+
+def draw_text_page(app, surface, title, body, footer=""):
+    """Título, un párrafo largo con salto de línea automático y un pie (por ejemplo, '2 / 8')."""
+    if not app.settings["visual_mode"]:
+        _draw_plain_notice(app, surface)
+        return
+    w, h = surface.get_size()
+    surface.fill(BG)
+    margin = max(16, w // 20)
+    y = margin // 2
+    title_font = font(max(22, h // 18))
+    for line in wrap(title, title_font, w - 2 * margin):
+        surface.blit(title_font.render(line, True, TITLE), (margin, y))
+        y += title_font.get_linesize()
+    y += margin // 2
+    body_font = font(max(22, h // 20))
+    for line in wrap(body, body_font, w - 2 * margin):
+        surface.blit(body_font.render(line, True, TEXT), (margin, y))
+        y += body_font.get_linesize()
+    if footer:
+        small = font(max(16, h // 30))
+        surface.blit(small.render(footer, True, TEXT), (margin, h - margin - small.get_linesize()))

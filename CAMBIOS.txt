@@ -1,0 +1,40 @@
+Blindblock - Registro de cambios
+Un audiojuego basado en Blankblock, desarrollado por Sara DS.
+
+Primero aparece la versión más reciente.
+
+
+Versión 1.1 - 21 de diciembre de 2026
+
+Novedades:
+- El menú principal tiene una opción que dice "Este juego fue desarrollado por Sara DS". Por ahora no hace nada al pulsarla.
+- Este registro de cambios, en español (CAMBIOS.txt) y en inglés (CHANGELOG.txt).
+- Los créditos agradecen a Chopin y a Dhegwork-adakly por probar el juego y dar su opinión.
+
+Cambios:
+- La descarga ya no incluye la carpeta docs, que era información técnica para quien programa. Todo lo que necesita quien juega está en el LEEME y en la ayuda rápida (Control y F1).
+
+
+Versión 1.0 - diciembre de 2026
+
+Primera versión completa.
+
+Para jugar solo:
+- Cinco tamaños de tablero: principiante (3 por 3), intermedio (9 por 9), avanzado (12 por 12), experto (20 por 20) y maestro (32 por 32).
+- Todos los sonidos y mensajes los lee tu lector de pantalla. También hay un modo visual.
+- Guardado en cinco ranuras y carga de una partida guardada una sola vez, récords locales por dificultad y ayuda rápida con Control y F1.
+- Confirmación al salir: si eliges Salir en el menú, Enter confirma.
+- El sonido de victoria o derrota se corta en cuanto pulsas una tecla en el menú de resultado.
+
+Para jugar en línea, uno contra uno:
+- Una persona crea una sala y la otra se une escribiendo su dirección. Funciona en la misma computadora, en la misma casa o por una red privada como Radmin.
+- Los dos reciben el mismo tablero y gana quien lo despeja primero. Al terminar se puede pedir la revancha.
+- Avisos del avance de tu rival al 75, 50, 25, 10, 5 y 1 por ciento, como sonido, voz, ambos o ninguno.
+- Si se cae la conexión en plena carrera, el juego intenta reconectar solo durante unos 55 segundos. Tu rival sigue jugando y se entera de lo que pasó.
+- Rendirse pregunta antes un sí o no, con No preseleccionado.
+- Un asistente explica y configura el permiso del cortafuegos de Windows la primera vez que creas una sala.
+- El juego avisa cuando hay un antivirus o cortafuegos de otra marca en marcha (por ejemplo Norton), porque puede bloquear la conexión aunque Windows la permita.
+
+Otros:
+- Descarga portátil: se descomprime en cualquier lugar y se juega. Tus opciones, partidas y récords quedan en la carpeta userdata.
+- Protección sencilla contra herramientas de trampas en las partidas de un solo jugador.

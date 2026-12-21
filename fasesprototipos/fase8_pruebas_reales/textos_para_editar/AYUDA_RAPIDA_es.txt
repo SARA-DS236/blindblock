@@ -1,0 +1,35 @@
+AYUDA RAPIDA (es). Edita solo el texto de debajo de cada etiqueta. No cambies las etiquetas.
+Cada texto lo lee el lector de pantalla tal cual: evita simbolos raros y abreviaturas.
+
+[titulo]
+Ayuda rápida. Pulsa Enter para pasar a la siguiente sección, Retroceso para la anterior, R para repetir, Escape para salir.
+
+[1]
+Objetivo. Dejar una sola pieza en el tablero. El tablero es una cuadrícula llena de piezas con un hueco. Las coordenadas son x, y, con 1, 1 abajo a la izquierda.
+
+[2]
+Moverse. Las flechas te mueven una casilla. Control con una flecha te lleva al borde. Cada casilla tiene su sonido: uno para una pieza, otro para una casilla vacía y otro para el borde del tablero.
+
+[3]
+Saltar. Pulsa Espacio sobre una pieza para seleccionarla. Ve a una casilla vacía a dos casillas en línea recta, con una pieza en medio, y pulsa Espacio. La pieza del medio desaparece. Escape quita la selección, y Espacio sobre otra pieza la cambia. X dice qué pieza está seleccionada y G te lleva a ella.
+
+[4]
+Desplazar. Pulsa Enter sobre una pieza y luego una flecha para moverla una casilla a un hueco. Cuesta puntos, y cada desplazamiento encarece el siguiente. Escape cancela.
+
+[5]
+Información. O dice tus coordenadas, T el tiempo, S los puntos y B el porcentaje despejado. R y C escanean la fila y la columna con sonidos. V activa o desactiva el anuncio de coordenadas al moverte. H dice el récord.
+
+[6]
+Pausa y guardado. P pausa y reanuda. F5 guarda en una de cinco ranuras. Escape pregunta si guardar antes de salir. Una posición guardada solo se puede cargar una vez.
+
+[7]
+Volumen. F1 silencia la música. F2 y F3, o F6 y F7, la bajan y la suben. F4 la deja a la mitad. Shift con F6 o F7 cambia el volumen de los efectos.
+
+[8]
+Perder. Pierdes si no quedan saltos y no tienes puntos suficientes para desplazar. Las filas y columnas que quedan vacías dan puntos extra.
+
+[fin]
+Fin de la ayuda rápida.
+
+[salir]
+Ayuda rápida cerrada.

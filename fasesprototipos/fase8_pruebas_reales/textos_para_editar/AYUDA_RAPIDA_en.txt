@@ -1,0 +1,35 @@
+AYUDA RAPIDA (en). Edita solo el texto de debajo de cada etiqueta. No cambies las etiquetas.
+Cada texto lo lee el lector de pantalla tal cual: evita simbolos raros y abreviaturas.
+
+[titulo]
+Quick help. Press Enter for the next section, Backspace for the previous one, R to repeat, Escape to exit.
+
+[1]
+Goal. Leave a single piece on the board. The board is a square grid full of pieces with one hole. Coordinates are x, y, with 1, 1 at the bottom left.
+
+[2]
+Moving. The arrow keys move you one square. Control with an arrow takes you to the edge. Every square has its own sound: one for a piece, one for an empty square and one for the board edge.
+
+[3]
+Jumping. Press Space on a piece to select it. Move to an empty square two squares away in a straight line, with a piece in between, and press Space. The piece in between is removed. Escape clears the selection, and Space on another piece changes it. X tells you which piece is selected and G takes you to it.
+
+[4]
+Shifting. Press Enter on a piece and then an arrow key to move it one square into a hole. It costs points, and each shift makes the next one more expensive. Escape cancels.
+
+[5]
+Information. O says your coordinates, T the time, S the score and B the percentage cleared. R and C scan the row and the column with sounds. V turns on or off the announcement of coordinates while you move. H says the record.
+
+[6]
+Pause and saving. P pauses and resumes. F5 saves into one of five slots. Escape asks whether to save before leaving. A saved position can only be loaded once.
+
+[7]
+Volume. F1 mutes the music. F2 and F3, or F6 and F7, lower and raise the music. F4 sets it to half. Shift with F6 or F7 changes the volume of the effects.
+
+[8]
+Losing. You lose if there are no jumps left and you do not have enough points to shift. Empty rows and columns give bonus points.
+
+[fin]
+End of the quick help.
+
+[salir]
+Quick help closed.
