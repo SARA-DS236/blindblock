@@ -1,6 +1,6 @@
 """Empaquetado de Blindblock con cx_Freeze (un beta tester lo recomendó por los antivirus).
 Uso: python tools/build_cxfreeze.py
-Resultado: dist_cx/Blindblock/ (carpeta portable) y dist_cx/Blindblock-1.1.zip
+Resultado: dist_cx/Blindblock/ (carpeta portable) y dist_cx/Blindblock.zip
 Copia junto al .exe assets, locales, libs, README, LEEME y los registros de cambios (sin docs). Conserva userdata al reconstruir
 y no la mete en el zip. Es el único empaquetado del proyecto."""
 import os
@@ -76,7 +76,7 @@ def main():
             shutil.copy2(src, dst)
     with open(os.path.join(APP, "LEEME_PRIMERO.txt"), "w", encoding="utf-8") as f:
         f.write(INSTRUCCIONES)
-    zip_path = shutil.make_archive(os.path.join(OUT, "Blindblock-1.1"), "zip", OUT, "Blindblock")
+    zip_path = shutil.make_archive(os.path.join(OUT, "Blindblock"), "zip", OUT, "Blindblock")
     if os.path.isdir(stash):                                    # se devuelve DESPUÉS de crear el zip
         shutil.move(stash, os.path.join(APP, "userdata"))
     print("Carpeta:", APP)

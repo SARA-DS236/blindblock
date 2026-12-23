@@ -4,10 +4,12 @@ Este archivo NO viaja en el zip. Es el diario técnico de cada versión: qué se
 Lo que ven los jugadores está en CHANGELOG.txt (inglés) y CAMBIOS.txt (español), que sí viajan en el zip.
 
 Cómo anotar una versión nueva:
-1. Subir el número en src/blindblock/__init__.py y en tools/build_cxfreeze.py (version) y el nombre del zip.
+1. Subir el número en src/blindblock/__init__.py y en tools/build_cxfreeze.py (version). El zip se llama siempre Blindblock.zip, así el enlace /releases/latest/download/Blindblock.zip apunta a la última versión.
 2. Anotar aquí lo técnico y en CHANGELOG.txt y CAMBIOS.txt lo que le importa a quien juega.
 3. Pasar las pruebas:  .venv\Scripts\python.exe -m unittest discover -s tests
 4. Empaquetar:  .venv\Scripts\python.exe tools\build_cxfreeze.py
+5. Subir: git commit y git push; luego la release con el zip:
+   gh release create vX.Y.Z dist_cx\Blindblock.zip --repo SARA-DS236/blindblock --title "Blindblock X.Y" --notes-file notas.md --latest
 
 
 Versión 1.1.0 - 21 de diciembre de 2026
@@ -16,7 +18,7 @@ Versión 1.1.0 - 21 de diciembre de 2026
 - Empaquetado: la carpeta docs ya no se copia al paquete (NEXT_TO_EXE en tools/build_cxfreeze.py). Se añaden CHANGELOG.txt y CAMBIOS.txt. Se quitaron las referencias a docs/ del LEEME y de LEEME_PRIMERO.txt.
 - Empaquetado: se excluyen pygame.docs, pygame.examples y pygame.tests (cientos de archivos de la librería que el juego no usa). El zip pasó de 1295 a 892 archivos y de 55 a 50 MB; menos archivos para que el antivirus revise.
 - Pruebas: 373. Autoprueba del paquete y arranque del programa final comprobados.
-- Versión 1.1.0. Zip: dist_cx/Blindblock-1.1.zip.
+- Versión 1.1.0. Zip: dist_cx/Blindblock.zip (nombre fijo desde la publicación en GitHub).
 
 
 Versión 1.0.0 - diciembre de 2026
