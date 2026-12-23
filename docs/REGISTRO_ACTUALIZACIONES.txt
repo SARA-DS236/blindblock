@@ -6,10 +6,10 @@ Lo que ven los jugadores está en CHANGELOG.txt (inglés) y CAMBIOS.txt (españo
 Cómo anotar una versión nueva:
 1. Subir el número en src/blindblock/__init__.py y en tools/build_cxfreeze.py (version). El zip se llama siempre Blindblock.zip, así el enlace /releases/latest/download/Blindblock.zip apunta a la última versión.
 2. Anotar aquí lo técnico y en CHANGELOG.txt y CAMBIOS.txt lo que le importa a quien juega.
-3. Pasar las pruebas:  .venv\Scripts\python.exe -m unittest discover -s tests
-4. Empaquetar:  .venv\Scripts\python.exe tools\build_cxfreeze.py
-5. Subir: git commit y git push; luego la release con el zip:
-   gh release create vX.Y.Z dist_cx\Blindblock.zip --repo SARA-DS236/blindblock --title "Blindblock X.Y" --notes-file notas.md --latest
+3. Publicar: doble clic en PUBLICAR.bat (asistente con preguntas s/n: pruebas, empaquetado, commit, push y release).
+   Para ensayar sin subir nada:  PUBLICAR.bat --prueba . El código es tools/publicar.py (pruebas en tests/test_publicar.py).
+   A mano sería: pruebas con  .venv\Scripts\python.exe -m unittest discover -s tests ; zip con  tools\build_cxfreeze.py ;
+   y  gh release create vX.Y.Z dist_cx\Blindblock.zip --repo SARA-DS236/blindblock --title "Blindblock X.Y" --notes-file notas.md --latest
 
 
 Versión 1.1.0 - 21 de diciembre de 2026
