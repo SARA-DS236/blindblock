@@ -8,7 +8,7 @@ Quick help. Press Enter for the next section, Backspace for the previous one, R 
 Goal. Leave a single piece on the board. The board is a square grid full of pieces with one hole. Coordinates are x, y, with 1, 1 at the bottom left.
 
 [2]
-Moving. The arrow keys move you one square. Control with an arrow takes you to the edge. Every square has its own sound: one for a piece, one for an empty square and one for the board edge.
+Moving. The arrow keys move you one square. Control with an arrow takes you to the edge. Every square has its own sound: one for a piece, one for an empty square and one for the board edge. You can play with mouse too, see it later.
 
 [3]
 Jumping. Press Space on a piece to select it. Move to an empty square two squares away in a straight line, with a piece in between, and press Space. The piece in between is removed. Escape clears the selection, and Space on another piece changes it. X tells you which piece is selected and G takes you to it.
@@ -27,6 +27,9 @@ Volume. F1 mutes the music. F2 and F3, or F6 and F7, lower and raise the music. 
 
 [8]
 Losing. You lose if there are no jumps left and you do not have enough points to shift. Empty rows and columns give bonus points.
+
+[9]
+You can use the mouse and nothing changes for the keyboard. In menus, click an option to choose it and use the wheel to move. In the game, click a square to take the cursor there. If it has a piece, it selects it; if a piece was already selected, it jumps to that hole. Clicking the selected piece again drops it, and so does a right click. The buttons on the right do the same as the keys: shift, pause, scan row and column, save, leave and help. To type text you still need the keyboard. Without a screen reader the game does not speak, but it shows its messages at the bottom.
 
 [fin]
 End of the quick help.

@@ -4,6 +4,14 @@ A Blankblock-based audiogame, developed by Sara DS.
 The newest version is first.
 
 
+Version 1.2 - December 23, 2026
+- You can now play with the mouse. The readme and quick help also include sections explaining this.
+- Messages now also appear as text in a strip at the bottom of the screen, so someone who doesn't use screen reader can follow the game.
+- The game no longer speaks with the Windows voice when running it without a screen reader. It stays silent and shows its messages instead. If you open your screen reader later, the game starts using it by itself.
+- The mouse only acts when you click. Moving it does nothing, and the keyboard works exactly as before. If visual mode is off, the mouse does nothing.
+- The menus use slightly smaller letters when needed, so all the options fit on the screen.
+
+
 Version 1.1 - December 21, 2026
 
 New:

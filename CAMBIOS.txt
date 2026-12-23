@@ -4,6 +4,15 @@ Un audiojuego basado en Blankblock, desarrollado por Sara DS.
 Primero aparece la versión más reciente.
 
 
+Versión 1.2 - 23 de diciembre de 2026
+
+- Ahora se puede jugar con el mouse. El readme y la ayuda rápida incluyen secciones de explicación.
+- Los mensajes también se muestran en una franja en la parte inferior de la pantalla, para que los usuarios sin lector puedan jugar sin inconvenientes.
+- El juego ya no habla con la voz de Windows cuando no hay lector de pantalla. Se queda en silencio y muestra los mensajes. Si se abre el lector de pantalla más tarde, el juego empieza a usarlo directamente.
+- El mouse solo actúa al hacer clic. Moverlo no hace nada y el teclado funciona exactamente igual que antes. Si el modo visual está apagado, el mouse no hará nada.
+- Los menús usan una letra un poco más pequeña cuando hace falta, para que quepan todas las opciones en pantalla.
+
+
 Versión 1.1 - 21 de diciembre de 2026
 
 Novedades:

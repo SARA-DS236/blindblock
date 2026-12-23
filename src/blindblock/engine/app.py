@@ -39,6 +39,9 @@ def translate_key(event):
                text=event.unicode or "")
 
 
+FOCUS_CLICK_GRACE = 0.35      # segundos tras recuperar el foco en los que se ignoran los clics
+
+
 class App:
     def __init__(self, headless=False, userdata_dir=None, anticheat=True):
         # 'anticheat=False' solo lo usan las pruebas automáticas, para no vigilar los procesos reales.
@@ -68,6 +71,9 @@ class App:
         self.hole_history = load_history(self.history_path)   # dificultad -> últimos huecos usados
         self.anticheat = AntiCheat(enabled=anticheat)
         self._shutdown_at = None
+        self.subtitles = []        # mensajes de la última ráfaga hablada, para mostrarlos en pantalla
+        self.hot = []              # zonas con clic del último cuadro dibujado: [(pygame.Rect, función)]
+        self._focus_at = time.monotonic()
         self.records = Records(paths.userdata("records.json"))
         self.saves = SaveManager(paths.userdata("saves"))
 
@@ -79,6 +85,46 @@ class App:
         if self._queue_next:
             interrupt, self._queue_next = False, False
         self.speech.speak(text, interrupt)
+        self._note_subtitle(text, interrupt)
+
+    def _note_subtitle(self, text, interrupt):
+        """Una ráfaga son los mensajes que se encadenan sin interrumpirse; un mensaje que interrumpe empieza otra."""
+        if interrupt:
+            self.subtitles = [text]
+        else:
+            self.subtitles.append(text)
+        del self.subtitles[:-4]
+
+    # ---------- mouse ----------
+    def add_hot(self, rect, callback):
+        """Las pantallas registran aquí, al dibujarse, cada zona donde un clic hace algo."""
+        self.hot.append((pygame.Rect(rect), callback))
+
+    def press(self, name, **mods):
+        """Un clic que equivale a una tecla pasa por el mismo camino que el teclado."""
+        self.handle_key(Key(name=name, char=name if len(name) == 1 else "", **mods))
+
+    def handle_click(self, pos, button=1):
+        """Clic izquierdo: acciona la zona que haya bajo el puntero. Clic derecho: lo atiende la pantalla.
+        Las zonas se consumen: un segundo clic antes de redibujar no puede caer en una pantalla ya cambiada."""
+        top = self.top
+        if top is None:
+            return False
+        if button == 3:
+            handler = getattr(top, "on_right_click", None)
+            return bool(handler and handler(self))
+        if button != 1:
+            return False
+        for rect, callback in reversed(self.hot):
+            if rect.collidepoint(pos):
+                self.hot = []
+                callback()
+                return True
+        return False
+
+    def handle_wheel(self, dy):
+        if self.top and getattr(self.top, "mouse_wheel", True) and dy:
+            self.press("up" if dy > 0 else "down")
 
     def save_history(self):
         save_history(self.history_path, self.hole_history)
@@ -226,6 +272,15 @@ class App:
                     self.push(self.quit_screen())
             elif event.type == pygame.KEYDOWN:
                 self.handle_key(translate_key(event))
+            elif event.type == pygame.WINDOWFOCUSGAINED:
+                self._focus_at = time.monotonic()
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                # El clic que solo sirve para dar el foco a la ventana no debe activar nada por accidente.
+                if time.monotonic() - self._focus_at > FOCUS_CLICK_GRACE:
+                    self.handle_click(event.pos, event.button)
+            elif event.type == pygame.MOUSEWHEEL:
+                if time.monotonic() - self._focus_at > FOCUS_CLICK_GRACE:
+                    self.handle_wheel(event.y)
             elif event.type == pygame.VIDEORESIZE:
                 self.surface = pygame.display.get_surface()
 
@@ -245,6 +300,7 @@ class App:
 
     def run(self, first_screen, quit_screen=None, frames=None, crash_pause=4.0):
         """frames: si se indica, termina tras ese número de cuadros (para pruebas)."""
+        from . import visual
         self.running = True
         self.quit_screen = quit_screen
         self.say(self.t("app.ready"), interrupt=False)
@@ -259,6 +315,7 @@ class App:
                 if self.top:
                     self.top.update(self)
                     self.top.draw(self, self.surface)
+                    visual.draw_subtitles(self, self.surface)
                 pygame.display.flip()
                 self.audio.update()
                 if self._shutdown_at is not None and time.monotonic() >= self._shutdown_at:

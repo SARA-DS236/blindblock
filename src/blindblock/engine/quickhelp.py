@@ -1,9 +1,9 @@
 """Ayuda rápida (Ctrl+F1): lee por secciones lo esencial del juego.
 Solo Enter pasa a la siguiente sección (Ctrl y Espacio no, porque NVDA usa Ctrl para callar la voz);
-Retroceso vuelve a la anterior; R repite; Escape sale."""
+Retroceso vuelve a la anterior; R repite; Escape sale. Con el mouse hay un botón por cada una de esas acciones."""
 from .menu import Screen
 
-SECTIONS = 8
+SECTIONS = 9
 
 
 class QuickHelp(Screen):
@@ -55,5 +55,10 @@ class QuickHelp(Screen):
 
     def draw(self, app, surface):
         from . import visual
+        buttons = [(app.t("btn.prev"), lambda: app.press("backspace"))]
+        if self.index < SECTIONS - 1:
+            buttons.append((app.t("btn.next"), lambda: app.press("enter")))
+        buttons += [(app.t("btn.repeat"), lambda: app.press("r")),
+                    (app.t("btn.close"), lambda: app.press("escape"))]
         visual.draw_text_page(app, surface, app.t("help.title"), self._text(app),
-                              f"{self.index + 1} / {SECTIONS}")
+                              f"{self.index + 1} / {SECTIONS}", buttons=buttons)

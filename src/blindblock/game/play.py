@@ -33,6 +33,9 @@ def format_duration(app, seconds):
 
 class GameScreen(Screen):
     music = None             # la partida maneja su propia música (juego y pausa)
+    mouse_wheel = False      # la rueda no mueve el cursor del tablero: solo se juega con teclado o con clics
+    has_pause_and_save = True
+    leave_label = "btn.leave"
 
     def __init__(self, difficulty, game=None, now=time.monotonic, cursor=None, loaded=False):
         self.difficulty = difficulty
@@ -377,6 +380,76 @@ class GameScreen(Screen):
             text = app.t("game.dead", score=g.final_score, pieces=g.pieces, time=duration)
         app.push(EndMenu(self.difficulty, text))
 
+    # ---------- mouse: cada clic hace lo mismo que su tecla; el teclado queda como siempre ----------
+    def can_click_cells(self):
+        return self.state == "playing"
+
+    def click_cell(self, app, x, y):
+        """Clic en una casilla. Con la jugada en curso de desplazar, una casilla vecina elige la dirección.
+        Si no, el cursor va a la casilla y, si hay una pieza o ya había una seleccionada, se pulsa Espacio:
+        así un clic selecciona una pieza y otro clic sobre un hueco a dos casillas salta."""
+        if not self.can_click_cells():
+            return
+        if self.shift_mode:
+            cx, cy = self.cursor
+            for name in ARROWS:
+                if (x - cx, y - cy) == DIRECTIONS[name]:
+                    self._key_in_shift_prompt(app, name)
+            return
+        self.scan_queue.clear()
+        if (x, y) != self.cursor:
+            self.cursor = (x, y)
+            app.play(self._cell_event(x, y))
+            self._announce_position(app)
+        if self.game.board.has_piece(x, y) or self.game.selected:
+            self._space(app)
+
+    def on_right_click(self, app):
+        """Clic derecho: quita la selección, o cancela el desplazamiento si estaba a medias."""
+        if not self.can_click_cells():
+            return False
+        if self.shift_mode:
+            self._key_in_shift_prompt(app, "escape")
+            return True
+        if self.game.selected:
+            self._deselect(app)
+            return True
+        return False
+
+    def _shift_button(self, app):
+        self._enter(app)
+        if self.shift_mode:
+            app.say(app.t("game.shift_prompt_mouse"), interrupt=False)
+
+    def _leave_button(self, app):
+        self._open_overlay(app, self._leave_menu())
+
+    def mouse_buttons(self, app):
+        t = app.t
+        if self.state == "loading":
+            return [(t("btn.cancel"), lambda: app.press("escape"))]
+        if self.state not in ("playing", "paused") or self.game is None:
+            return []
+        if self.shift_mode:
+            return [(t("btn.shift_" + name), lambda name=name: app.press(name)) for name in ARROWS] + \
+                   [(t("btn.cancel"), lambda: app.press("escape"))]
+        buttons = []
+        if self.state == "paused":
+            buttons.append((t("btn.resume"), lambda: app.press("p")))
+        else:
+            buttons.append((t("btn.shift"), lambda: self._shift_button(app)))
+            if self.game.selected:
+                buttons.append((t("btn.deselect"), lambda: self._deselect(app)))
+            if self.has_pause_and_save:
+                buttons.append((t("btn.pause"), lambda: app.press("p")))
+            buttons.append((t("btn.scan_column"), lambda: app.press("c")))
+            buttons.append((t("btn.scan_row"), lambda: app.press("r")))
+            if self.has_pause_and_save:
+                buttons.append((t("btn.save"), lambda: app.press("f5")))
+        buttons.append((t(self.leave_label), lambda: self._leave_button(app)))
+        buttons.append((t("btn.help"), lambda: app.press("f1", ctrl=True)))
+        return buttons
+
     def draw(self, app, surface):
         from ..engine import visual
         visual.draw_game(app, surface, self)
@@ -392,6 +465,7 @@ def silence_result_sound(menu, app):
 
 class EndMenu(Menu):
     """Resultado de la partida con las opciones de volver a jugar o ir al menú."""
+    show_back = False
     music = None
 
     def __init__(self, difficulty, text):
@@ -430,6 +504,7 @@ def slot_text(app, n):
 
 class LeaveGameMenu(Menu):
     """Escape en la partida: guardar y salir, salir sin guardar o seguir jugando."""
+    show_back = False
     music = None
 
     def __init__(self, screen):

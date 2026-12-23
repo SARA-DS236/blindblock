@@ -401,6 +401,7 @@ class LobbyScreen(Menu):
 
 # ---------- carrera ----------
 class SurrenderMenu(Menu):
+    show_back = False
     music = None
 
     def __init__(self, screen):
@@ -432,6 +433,9 @@ class OnlineGameScreen(GameScreen):
     """La partida en línea: el juego local da respuesta inmediata y el servidor decide.
     Sin pausa, sin guardar y sin récords. Escape abre la rendición."""
 
+    has_pause_and_save = False
+    leave_label = "btn.surrender"
+
     def __init__(self, session, go, now=time.monotonic):
         game = Game(go["difficulty"], seed=go["seed"], board=Board.from_rows(go["rows"]), clock=Clock())
         super().__init__(go["difficulty"], game=game, now=now)
@@ -447,6 +451,14 @@ class OnlineGameScreen(GameScreen):
 
     def _open_overlay(self, app, screen):
         app.push(screen)                              # el reloj no se detiene en línea
+
+    def can_click_cells(self):
+        return super().can_click_cells() and self.reconnect is None
+
+    def mouse_buttons(self, app):
+        if self.reconnect is not None:
+            return [(app.t("btn.stop_reconnect"), lambda: app.press("escape"))]
+        return super().mouse_buttons(app)
 
     def _on_jump(self, app, src, dst):
         self.session.send(protocol.move_jump(src[0], src[1], dst[0], dst[1]))
@@ -621,6 +633,7 @@ class OnlineGameScreen(GameScreen):
 
 
 class OnlineResultMenu(Menu):
+    show_back = False
     music = None
 
     def __init__(self, session, text):

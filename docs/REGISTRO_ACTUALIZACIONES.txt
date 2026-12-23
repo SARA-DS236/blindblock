@@ -12,13 +12,21 @@ Cómo anotar una versión nueva:
    y  gh release create vX.Y.Z dist_cx\Blindblock.zip --repo SARA-DS236/blindblock --title "Blindblock X.Y" --notes-file notas.md --latest
 
 
+Versión 1.2.0 - 23 de diciembre de 2026
+- Voz: se descarta SAPI. engine/speech.py solo conserva lectores de pantalla (screen_reader_outputs); sin lector el juego no habla.
+- Subtítulos: App.say guarda la ráfaga de mensajes (app.subtitles) y visual.draw_subtitles la dibuja en una franja inferior (strip_height). Todas las pantallas dejan ese espacio libre.
+- Mouse: las pantallas registran zonas de clic al dibujarse (app.hot / app.add_hot) y un clic se traduce a las mismas teclas (app.press), así el teclado no cambia. Menús (Menu.click_item, botones Atrás y Ayuda, rueda), partida (GameScreen.click_cell, on_right_click, mouse_buttons), ayuda rápida y entrada de texto. El clic que solo da el foco se ignora (FOCUS_CLICK_GRACE). Con el modo visual apagado no hay zonas de clic.
+- Ayuda rápida: nueva sección 9 sobre el mouse (help.9). tools/ayuda_texto.py y textos_para_editar/ ya la incluyen.
+- Menús: la letra se achica un poco, si hace falta, para que quepan todas las opciones.
+- README.md y LEEME.md: sección nueva "Mouse y jugar sin lector de pantalla". Pruebas nuevas en tests/test_mouse.py (427 en total).
+
 Versión 1.1.0 - 21 de diciembre de 2026
 - Menú principal: nuevo ítem de autoría (clave menu.main.author, antes de Salir). Sin acción por ahora; la intención es que más adelante abra la web de la autora. Archivos: game/screens.py, locales/es.json y en.json.
 - Créditos de README.md y LEEME.md: línea de desarrollo y agradecimiento a Chopin y Dhegwork-adakly por probar el juego.
 - Empaquetado: la carpeta docs ya no se copia al paquete (NEXT_TO_EXE en tools/build_cxfreeze.py). Se añaden CHANGELOG.txt y CAMBIOS.txt. Se quitaron las referencias a docs/ del LEEME y de LEEME_PRIMERO.txt.
 - Empaquetado: se excluyen pygame.docs, pygame.examples y pygame.tests (cientos de archivos de la librería que el juego no usa). El zip pasó de 1295 a 892 archivos y de 55 a 50 MB; menos archivos para que el antivirus revise.
 - Pruebas: 373. Autoprueba del paquete y arranque del programa final comprobados.
-- Versión 1.1.0. Zip: dist_cx/Blindblock.zip (nombre fijo desde la publicación en GitHub).
+- Versión 1.1.0. Zip: Blindblock-1.1.zip; desde la publicación en GitHub el zip se llama siempre Blindblock.zip.
 
 
 Versión 1.0.0 - diciembre de 2026

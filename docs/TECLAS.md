@@ -34,3 +34,12 @@
 - Si cargas una partida y quieres guardarla otra vez, primero haz una jugada. Una posición ya cargada no se puede volver a guardar tal cual.
 - P: pausa y reanudar. H: dice el récord de la dificultad actual. F5: guardado rápido (elige una ranura con las flechas y Enter, o pulsando 1 a 5).
 - Al empezar, el cursor aparece sobre el hueco del tablero.
+
+## Con el mouse (solo con el modo visual activado)
+- Pasar el puntero no hace nada: solo actúan los clics. El clic que da el foco a la ventana se ignora.
+- Menús: clic en una opción la elige (equivale a Enter); la rueda sube y baja. Botones Atrás (Escape) y Ayuda rápida (Ctrl+F1) en cada pantalla.
+- Partida: clic en una casilla mueve el cursor; si hay una pieza la selecciona, y con una pieza seleccionada un clic en un hueco a dos casillas salta (equivale a Espacio). Clic derecho quita la selección o cancela el desplazamiento.
+- Botones de la partida: Desplazar pieza (Enter), Pausa (P), Escanear columna (C), Escanear fila (R), Guardar (F5), Salir o Rendirse (Escape), Ayuda rápida. Al desplazar salen cuatro botones de dirección y Cancelar; también vale pulsar una casilla vecina.
+- En línea no hay botones de pausa ni de guardar. Mientras se reconecta solo hay un botón para dejar de reintentar.
+- Escribir texto (nombre, dirección) requiere teclado; esas pantallas tienen botones Aceptar y Cancelar.
+- Sin lector de pantalla no se habla (se descartó la voz SAPI) y los mensajes salen en una franja inferior.

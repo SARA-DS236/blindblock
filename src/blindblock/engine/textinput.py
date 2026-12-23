@@ -55,4 +55,6 @@ class TextInput(Screen):
 
     def draw(self, app, surface):
         from . import visual
-        visual.draw_menu(app, surface, app.t(self.prompt_key), [self.value + "_"], 0)
+        buttons = [(app.t("btn.accept"), lambda: app.press("enter")),
+                   (app.t("btn.cancel"), lambda: app.press("escape"))]
+        visual.draw_menu(app, surface, app.t(self.prompt_key), [self.value + "_"], 0, buttons=buttons)

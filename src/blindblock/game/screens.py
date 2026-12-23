@@ -14,6 +14,7 @@ class ConfirmQuit(Menu):
     """¿Salir? Si la persona eligió "Salir" a propósito (default_yes), "Sí" queda preseleccionado para
     confirmar con Enter. Si apareció por Escape o por cerrar la ventana, "No" queda preseleccionado
     por seguridad. Escape siempre cancela."""
+    show_back = False
 
     def __init__(self, default_yes=False):
         super().__init__(lambda: self.tr("confirm.quit"), [])
@@ -32,6 +33,7 @@ class ConfirmQuit(Menu):
 
 
 class MainMenu(Menu):
+    show_back = False
     def __init__(self):
         super().__init__(lambda: self.tr("menu.main.title"), [])
         self.items = [

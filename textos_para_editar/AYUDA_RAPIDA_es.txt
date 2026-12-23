@@ -8,7 +8,7 @@ Ayuda rápida. Pulsa Enter para pasar a la siguiente sección, Retroceso para la
 Objetivo. Dejar una sola pieza en el tablero. El tablero es una cuadrícula llena de piezas con un hueco. Las coordenadas son x, y, con 1, 1 abajo a la izquierda.
 
 [2]
-Moverse. Las flechas te mueven una casilla. Control con una flecha te lleva al borde. Cada casilla tiene su sonido: uno para una pieza, otro para una casilla vacía y otro para el borde del tablero.
+Moverse. Las flechas te mueven una casilla. Control con una flecha te lleva al borde. Cada casilla tiene su sonido: uno para una pieza, otro para una casilla vacía y otro para el borde del tablero. También se puede jugar con el mouse, se explicará luego.
 
 [3]
 Saltar. Pulsa Espacio sobre una pieza para seleccionarla. Ve a una casilla vacía a dos casillas en línea recta, con una pieza en medio, y pulsa Espacio. La pieza del medio desaparece. Escape quita la selección, y Espacio sobre otra pieza la cambia. X dice qué pieza está seleccionada y G te lleva a ella.
@@ -27,6 +27,9 @@ Volumen. F1 silencia la música. F2 y F3, o F6 y F7, la bajan y la suben. F4 la 
 
 [8]
 Perder. Pierdes si no quedan saltos y no tienes puntos suficientes para desplazar. Las filas y columnas que quedan vacías dan puntos extra.
+
+[9]
+Mouse. Si ves la pantalla, puedes usar el mouse sin que cambie nada del teclado. En los menús, haz clic en una opción para elegirla y usa el scroll para moverte. En la partida, haz clic en una casilla para llevar el cursor allí. Si tiene una pieza, la selecciona; si ya había una seleccionada, salta hacia ese hueco. Otro clic sobre la pieza seleccionada la suelta, igual que el clic derecho. Los botones de la derecha hacen lo mismo que las teclas: desplazar, pausa, escanear fila y columna, guardar, salir y ayuda. Para escribir texto sigues necesitando el teclado. Sin lector de pantalla el juego no habla, pero muestra los mensajes abajo.
 
 [fin]
 Fin de la ayuda rápida.

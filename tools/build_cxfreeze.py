@@ -14,7 +14,7 @@ APP = os.path.join(OUT, "Blindblock")
 # docs/ no se entrega: es información para quien programa y puede confundir a quien solo juega.
 NEXT_TO_EXE = ["assets", "locales", "libs", "README.md", "LEEME.md", "CHANGELOG.txt", "CAMBIOS.txt"]
 
-INSTRUCCIONES = """Blindblock 1.1, cómo empezar
+INSTRUCCIONES = """Blindblock 1.2, cómo empezar
 
 1. Descomprime TODA la carpeta (no ejecutes el programa desde dentro del zip).
 2. Abre Blindblock.exe. Si usas NVDA, ábrelo antes.
@@ -39,7 +39,7 @@ from cx_Freeze import Executable, setup
 
 setup(
     name="Blindblock",
-    version="1.1.0",
+    version="1.2.0",
     description="Blindblock, a Blankblock-based audiogame",
     options={"build_exe": {
         "build_exe": r"%(app)s",

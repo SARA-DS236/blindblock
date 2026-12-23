@@ -52,6 +52,7 @@ class Screen:
 
 class Menu(Screen):
     music = "menu"
+    show_back = True                # botón "Atrás" para quien usa el mouse (los menús de sí o no no lo necesitan)
 
     def __init__(self, title, items):
         self.title = title
@@ -121,9 +122,26 @@ class Menu(Screen):
             return False
         return True
 
+    # ---------- mouse: todo se traduce a las mismas teclas, así que el teclado no cambia ----------
+    def click_item(self, app, i):
+        if not 0 <= i < len(self.items):
+            return
+        if i != self.index:
+            self.index = i
+            app.play("menu_move")
+        self.on_key(app, Key(name="enter"))
+
+    def mouse_buttons(self, app):
+        buttons = []
+        if self.show_back:
+            buttons.append((app.t("btn.back"), lambda: app.press("escape")))
+        buttons.append((app.t("btn.help"), lambda: app.press("f1", ctrl=True)))
+        return buttons
+
     def draw(self, app, surface):
         from . import visual
-        visual.draw_menu(app, surface, self.title_text(), [i.text() for i in self.items], self.index)
+        visual.draw_menu(app, surface, self.title_text(), [i.text() for i in self.items], self.index,
+                         on_click=lambda i: self.click_item(app, i), buttons=self.mouse_buttons(app))
 
 
 def cycle(values, current, delta):
