@@ -31,6 +31,12 @@ Losing. You lose if there are no jumps left and you do not have enough points to
 [9]
 You can use the mouse and nothing changes for the keyboard. In menus, click an option to choose it and use the wheel to move. In the game, click a square to take the cursor there. If it has a piece, it selects it; if a piece was already selected, it jumps to that hole. Clicking the selected piece again drops it, and so does a right click. The buttons on the right do the same as the keys: shift, pause, scan row and column, save, leave and help. To type text you still need the keyboard. Without a screen reader the game does not speak, but it shows its messages at the bottom.
 
+[10]
+If something stops working. Control, Shift and A turns on screen reader speech and visual mode. It does not switch them: if they were already on, it just says so. It works on any screen, even in the menus and during a game.
+
+[11]
+Updates. In the main menu, Check for updates looks for a new version and asks you before downloading it. The download is verified, the game closes, its files are replaced and it opens again, keeping your options, saved games and records. Escape cancels the download. At startup the game tells you if there is a new version; you can turn that notice off in Options.
+
 [fin]
 End of the quick help.
 

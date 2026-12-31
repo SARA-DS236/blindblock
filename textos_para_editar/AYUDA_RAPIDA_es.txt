@@ -31,6 +31,12 @@ Perder. Pierdes si no quedan saltos y no tienes puntos suficientes para desplaza
 [9]
 Mouse. Si ves la pantalla, puedes usar el mouse sin que cambie nada del teclado. En los menús, haz clic en una opción para elegirla y usa el scroll para moverte. En la partida, haz clic en una casilla para llevar el cursor allí. Si tiene una pieza, la selecciona; si ya había una seleccionada, salta hacia ese hueco. Otro clic sobre la pieza seleccionada la suelta, igual que el clic derecho. Los botones de la derecha hacen lo mismo que las teclas: desplazar, pausa, escanear fila y columna, guardar, salir y ayuda. Para escribir texto sigues necesitando el teclado. Sin lector de pantalla el juego no habla, pero muestra los mensajes abajo.
 
+[10]
+Si algo deja de funcionar. Control, Mayús y A activa la voz del lector de pantalla y el modo visual, no los alterna: si ya estaban activados, solo lo dice. Funciona en cualquier momento, incluso en los menús y durante la partida.
+
+[11]
+Actualizaciones. En el menú principal, Buscar actualizaciones comprueba si hay una versión nueva y te pregunta antes de descargarla. La descarga se verifica, el juego se cierra, se reemplazan sus archivos y se abre otra vez, conservando tus configuraciones, partidas y récords. Escape cancela la descarga. Al iniciar, el juego avisa si hay una versión nueva; ese aviso se puede apagar en Opciones.
+
 [fin]
 Fin de la ayuda rápida.
 

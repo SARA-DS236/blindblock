@@ -3,7 +3,7 @@ Solo Enter pasa a la siguiente sección (Ctrl y Espacio no, porque NVDA usa Ctrl
 Retroceso vuelve a la anterior; R repite; Escape sale. Con el mouse hay un botón por cada una de esas acciones."""
 from .menu import Screen
 
-SECTIONS = 9
+SECTIONS = 11
 
 
 class QuickHelp(Screen):

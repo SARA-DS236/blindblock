@@ -12,6 +12,16 @@ Cómo anotar una versión nueva:
    y  gh release create vX.Y.Z dist_cx\Blindblock.zip --repo SARA-DS236/blindblock --title "Blindblock X.Y" --notes-file notas.md --latest
 
 
+Versión 1.3.0 - 31 de diciembre de 2026
+- Tecla de rescate Ctrl+Mayús+A (App.restore_accessibility, en _global_key): activa SIEMPRE la voz del lector y el modo visual, no alterna, funciona en cualquier pantalla, guarda ajustes, suena y avisa. Motivo: un tester apagó la voz o el modo visual en Opciones y se quedó sin forma de volver. Se descartó una tecla que alterne porque quien la necesita no ve ni oye en qué estado está el juego. El modo visual no silencia al lector: lo que silencia es la opción Voz del lector de pantalla.
+- Al apagar la voz o el modo visual desde Opciones se dice cómo volver (access.speech_hint, access.visual_hint); visual.off_text también lo dice. Al iniciar, si la voz del juego está apagada pero hay un lector abierto, se dice una vez cómo activarla (App._announce_muted_reader, Speech.speak(force=True)).
+- Ayuda rápida: sección 10 (help.10) sobre la tecla de rescate. tools/ayuda_texto.py ya no sobrescribe archivos existentes: solo añade al final las secciones nuevas (exportar --forzar rehace todo).
+- Actualizador: engine/updater.py (API de GitHub, descarga, SHA-256, descompresión segura), engine/updater_apply.py (reemplazo con vuelta atrás, lo ejecuta Actualizador.exe), actualizador.py (punto de entrada), game/update.py (pantalla). Menú principal: Buscar actualizaciones. Opciones: Buscar actualizaciones al iniciar (auto_update_check, por defecto sí; solo avisa, nunca instala solo; solo en el .exe). Reglas: solo api.github.com y descargas de github.com/githubusercontent.com por https (también en redirecciones); la respuesta debe traer digest sha256 y la descarga debe coincidir; el zip no puede salirse de la carpeta ni traer userdata; se aparta lo anterior a _anterior y se deshace todo si algo falla; resultado en userdata/update_result.json y registro en userdata/actualizacion.log. Límite: el digest viene del mismo GitHub, así que no protege si alguien controla la cuenta (activar verificación en dos pasos en GitHub). Los usuarios de la 1.2 no tienen actualizador: la primera vez que haya uno deben bajar la versión nueva a mano.
+- Build: tools/build_cxfreeze.py genera también Actualizador.exe. Autoprueba: comprueba Actualizador.exe y que se pueda escribir en la carpeta.
+- Ayuda rápida: sección 11 (help.11) sobre las actualizaciones; la herramienta inserta las secciones nuevas antes de [fin].
+- Descarga real probada contra la release v1.2.0 (4 s, huella correcta). Encontró un fallo que las pruebas con descarga simulada no veían: extract() vacía su carpeta de destino y se llevaba el zip. Ahora el zip va en _update/descarga y lo descomprimido en _update/nueva (updater.download_dir / staging_dir); hay una prueba con las rutas reales (DownloadThenExtractTests).
+- Pruebas nuevas: tests/test_access.py, tests/test_updater.py.
+
 Versión 1.2.0 - 23 de diciembre de 2026
 - Voz: se descarta SAPI. engine/speech.py solo conserva lectores de pantalla (screen_reader_outputs); sin lector el juego no habla.
 - Subtítulos: App.say guarda la ráfaga de mensajes (app.subtitles) y visual.draw_subtitles la dibuja en una franja inferior (strip_height). Todas las pantallas dejan ese espacio libre.

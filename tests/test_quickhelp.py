@@ -37,11 +37,15 @@ class QuickHelpTests(unittest.TestCase):
         self.assertTrue(self.app.said[-1].startswith("Goal."))
 
     def test_only_enter_advances_through_every_section(self):
-        for _ in range(SECTIONS - 2):
+        for _ in range(SECTIONS - 4):
             press(self.app, "enter")
         self.assertTrue(self.app.said[-1].startswith("Losing."))
         press(self.app, "enter")
-        self.assertIn("mouse", self.app.said[-1].lower())            # la última sección explica el mouse
+        self.assertIn("mouse", self.app.said[-1].lower())            # la sección 9 explica el mouse
+        press(self.app, "enter")
+        self.assertIn("control, shift and a", self.app.said[-1].lower())   # la 10 explica la tecla de rescate
+        press(self.app, "enter")
+        self.assertIn("check for updates", self.app.said[-1].lower())      # la última explica las actualizaciones
         self.assertIsInstance(self.app.top, QuickHelp)
         press(self.app, "enter")                                   # pasada la última, se cierra
         self.assertIsInstance(self.app.top, MainMenu)

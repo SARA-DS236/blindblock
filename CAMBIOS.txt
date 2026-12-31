@@ -4,6 +4,14 @@ Un audiojuego basado en Blankblock, desarrollado por Sara DS.
 Primero aparece la versión más reciente.
 
 
+Versión 1.3 - 31 de diciembre de 2026
+- Se implementó un actualizador para el juego. Las versiones anteriores a 1.3 no lo tienen por lo que se deberá descargar manualmente.
+- Al iniciar, el juego busca una versión nueva y solo avisa; nunca instala nada por sí solo. Se puede desactivar en Opciones.
+- Nueva tecla de rescate: Control, Shift y A activa la voz del lector de pantalla y el modo visual en cualquier momento, incluso en los menús o partidas en curso. Nunca los apaga, así que pulsarla dos veces no hace cambios.
+- Cuando apagas la voz del lector o el modo visual en Opciones, el juego ahora dice cómo volver a activarlos. Si hay un lector de pantalla abierto pero la voz del juego está apagada, lo dice una vez al iniciar.
+- Se agregaron secciones a la ayuda rápida y al readme, explicando el actualizador y las teclas de rescate.
+
+
 Versión 1.2 - 23 de diciembre de 2026
 
 - Ahora se puede jugar con el mouse. El readme y la ayuda rápida incluyen secciones de explicación.

@@ -31,12 +31,13 @@ class Speech:
         except Exception:
             return False
 
-    def speak(self, text, interrupt=True):
+    def speak(self, text, interrupt=True, force=False):
+        """force=True habla aunque la voz esté desactivada en Opciones: solo para el aviso de cómo reactivarla."""
         if not text:
             return
         self.log.append(text)
         del self.log[:-50]
-        if not self.enabled or not self.backend:
+        if (not self.enabled and not force) or not self.backend:
             return
         try:
             self.backend.speak(text, interrupt=interrupt)

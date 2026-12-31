@@ -236,10 +236,10 @@ class MenuMouseTests(unittest.TestCase):
         settle(self.app)
         self.assertEqual(len(self.app.hot), 3)                      # Anterior, Repetir y Cerrar
 
-    def test_the_last_help_section_is_about_the_mouse_in_both_languages(self):
+    def test_the_help_has_a_mouse_section_in_both_languages(self):
         for lang in ("en", "es"):                                    # el texto lo edita la autora: solo se exige que hable del mouse
             self.app.i18n.set_language(lang)
-            self.assertIn("mouse", self.app.t(f"help.{SECTIONS}").lower())
+            self.assertIn("mouse", self.app.t("help.9").lower())
 
 
 class GameClickTests(unittest.TestCase):

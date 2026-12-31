@@ -1,6 +1,6 @@
 # Blindblock
 By Sara DS
-Un audiojuego de puzzle basado en Blankblock (Lighttech Interactive, 2006). Se juega solo con teclado y lector de pantalla (NVDA) leyendo todos los menús y avisos. También tiene un modo con gráficos para usuarios visuales
+Un audiojuego de puzzle basado en Blankblock (Lighttech Interactive, 2006). Se juega con teclado, mouse y lector de pantalla (NVDA) leyendo todos los menús y avisos. También dispone de un modo con gráficos para usuarios visuales.
 
 ## Cómo se juega
 El tablero es un cuadrado lleno de piezas con un único hueco. Tu objetivo es dejar **una sola pieza**.
@@ -44,18 +44,22 @@ Si no hay ningún lector de pantalla abierto, el juego no habla: nunca usa la vo
 ## Jugar en línea
 Se dispone de un modo en línea, para 2 jugadores. Uno de los dos crea una sala desde el menú Jugar en línea y el otro se une escribiendo su dirección. Sirve para la misma computadora, la misma casa (localhost) o una red privada como Radmin. La primera vez que creas una sala, un asistente te explica el permiso que Windows necesita y lo pide por ti. Los 2 jugadores reciben el mismo tablero, gana quien lo despeja primero, y al terminar se puede pedir la revancha. En línea no hay pausa, ni guardado, ni récords. Si juegan por Radmin, quien crea la sala debe obtener el permiso en todas las redes. Un antivirus o cortafuegos externo (por ejemplo Norton) puede bloquear la conexión aunque Windows la permita: añade Blindblock a sus excepciones o desactívalo un momento mientras juegan. Si la conexión se cae  con la partida en curso, el juego intenta reconectar solo durante unos 55 segundos y tu rival puede seguir jugando mientras tanto.
 
+## Actualizaciones
+Cada vez que el juego se inicia, busca en GitHub si hay una nueva versión. Solo avisa; nunca instala nada por sí solo. Para instalarla, elige Buscar actualizaciones en el menú principal: el juego descarga la versión nueva, comprueba que la descarga esté íntegra, se cierra, reemplaza sus archivos y se abre otra vez, conservando tus configuraciones, partidas y récords. Si algo falla, no se cambia nada o se restaura la versión anterior. La búsqueda solo contacta con GitHub y no envía nada sobre ti, aparte de lo que envía cualquier página web al visitarla. Puedes apagar la búsqueda al iniciar en Opciones. La carpeta del juego debe estar en un lugar donde puedas escribir, como Documentos. Siempre puedes descargar la última versión a mano desde la página del juego en GitHub.
+
 ## Trampas
-Si se detecta una herramienta como Cheat Engine mientras juegas, el juego avisa y se cierra. También se vigila que el puntaje no sea editado. Es una medida simple; en el modo en línea el servidor valida cada jugada.
+Si se detecta una herramienta como Cheat Engine mientras juegas, el juego avisa y se cierra. También se vigila que el puntaje no sea editado.  En el modo en línea el servidor valida cada jugada.
 
 ## Si algo falla
 - Si el lector no habla, comprueba que NVDA esté abierto antes de iniciar el juego.
+- Si el juego deja de hablar, o dejas de ver la pantalla después de cambiar el modo visual, pulsa Control, shift A. Activa la voz del lector de pantalla y el modo visual, funciona en cualquier momento, incluso en los menús.
 - Si hay un error inesperado, el juego lo dice en voz alta y guarda los detalles en `userdata/crash.log`.
-- Tus opciones, partidas y récords están en la carpeta `userdata`. Si editas esos archivos a mano, el juego los detecta y los ignora.
+- Tus configuraciones, partidas y récords están en la carpeta `userdata`. Si editas esos archivos a mano, el juego los detecta y los ignora.
 
 ## Créditos
-- Idea original: Blankblock, de Lighttech Interactive (2006), idea de Robert Osztolykan.
+- Idea original: Blankblock, de Lighttech Interactive (2006), por Robert Osztolykan.
 - Esta versión, Blindblock, es una reimplementación nueva.
 - Motor de audio: OpenAL Soft (incluido, LGPL).
 - Librerías: pygame-ce, accessible_output2, soundfile, numpy y psutil.
 - Desarrollado por Sara DS.
-- Gracias a Chopin y a Dhegwork-adakly por probar el juego y dar su opinión para mejorar este proyecto.
+- Gracias a Arcadian, Chopin y Dhegwork-adakly por probar el juego y dar su opinión para mejorar este proyecto.

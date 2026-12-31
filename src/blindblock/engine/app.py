@@ -3,7 +3,7 @@ import time
 
 import pygame
 
-from . import paths
+from . import paths, updater
 from .anticheat import AntiCheat
 from .audio import Audio
 from .i18n import I18n
@@ -71,6 +71,7 @@ class App:
         self.hole_history = load_history(self.history_path)   # dificultad -> últimos huecos usados
         self.anticheat = AntiCheat(enabled=anticheat)
         self._shutdown_at = None
+        self.update_check = None   # búsqueda de versión nueva en segundo plano (updater.BackgroundCheck)
         self.subtitles = []        # mensajes de la última ráfaga hablada, para mostrarlos en pantalla
         self.hot = []              # zonas con clic del último cuadro dibujado: [(pygame.Rect, función)]
         self._focus_at = time.monotonic()
@@ -81,11 +82,49 @@ class App:
     def t(self, key, **params):
         return self.i18n.t(key, **params)
 
-    def say(self, text, interrupt=True):
+    def say(self, text, interrupt=True, force=False):
         if self._queue_next:
             interrupt, self._queue_next = False, False
-        self.speech.speak(text, interrupt)
+        self.speech.speak(text, interrupt, force) if force else self.speech.speak(text, interrupt)
         self._note_subtitle(text, interrupt)
+
+    # ---------- tecla de rescate: funciona en cualquier pantalla ----------
+    def restore_accessibility(self):
+        """Ctrl+Mayús+A. Deja activadas la voz del lector y el modo visual, siempre: no alterna. Quien la necesita
+        puede no ver ni oír en qué estado está el juego, y una tecla que alterna lo dejaría peor al pulsarla dos veces."""
+        already = self.settings["speech"] and self.settings["visual_mode"]
+        self.settings["speech"] = True
+        self.settings["visual_mode"] = True
+        self.speech.enabled = True
+        self.settings.save()
+        self.play("menu_select")
+        self.say(self.t("access.already" if already else "access.restored"))
+
+    def _after_update_notice(self):
+        """Tras una actualización, Actualizador.exe deja un resultado: se dice una vez y se limpia."""
+        if not updater.can_update():
+            return
+        from .. import __version__
+        outcome = updater.take_result(paths.app_root(), __version__)
+        if outcome is None:
+            return
+        if outcome[0] == "ok":
+            self.say(self.t("update.done", v=outcome[1]), interrupt=False)
+        else:
+            self.say(self.t("update.failed_apply"), interrupt=False)
+
+    def _start_update_check(self):
+        """Búsqueda silenciosa de una versión nueva al iniciar; solo en el programa descargado y si no se apagó en Opciones."""
+        if self.settings["auto_update_check"] and updater.can_update() and self.update_check is None:
+            from .. import __version__
+            self.update_check = updater.BackgroundCheck(__version__).start()
+
+    def _announce_muted_reader(self):
+        """Si hay un lector de pantalla abierto pero la voz del juego está apagada, casi seguro fue sin querer:
+        se dice una sola vez cómo reactivarla."""
+        if not self.settings["speech"] and self.speech.reader_active:
+            self.play("menu_select")
+            self.say(self.t("access.speech_muted_hint"), interrupt=False, force=True)
 
     def _note_subtitle(self, text, interrupt):
         """Una ráfaga son los mensajes que se encadenan sin interrumpirse; un mensaje que interrumpe empieza otra."""
@@ -237,6 +276,9 @@ class App:
             self.push(QuickHelp())
 
     def _global_key(self, key):
+        if key.ctrl and key.shift and not key.alt and key.name == "a":
+            self.restore_accessibility()
+            return True
         if key.name == "f1" and key.ctrl:
             self.open_help()
             return True
@@ -304,6 +346,9 @@ class App:
         self.running = True
         self.quit_screen = quit_screen
         self.say(self.t("app.ready"), interrupt=False)
+        self._announce_muted_reader()
+        self._after_update_notice()
+        self._start_update_check()
         self._queue_next = True
         self.screens = []
         self.crashed = None

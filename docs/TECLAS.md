@@ -18,6 +18,8 @@
 - Los avisos de avance del rival (75, 50, 25, 10, 5 y 1 por ciento) se eligen en Opciones: sonido, voz, ambos o ninguno.
 
 ## En todas partes
+- Menú principal, Buscar actualizaciones: comprueba si hay una versión nueva y pregunta antes de descargarla. Escape cancela la descarga.
+- Control, Mayús y A: tecla de rescate. Activa la voz del lector de pantalla y el modo visual (no alterna: si ya estaban activados, solo lo dice). Funciona en cualquier pantalla (menús, partida, campos de texto), se guarda al instante, suena y avisa por voz. Si la voz está apagada y hay un lector abierto, el juego dice al iniciar cómo reactivarla.
 - F1: silenciar o reactivar la música. F2 y F3: bajar y subir la música. F4: volumen óptimo.
 - Ctrl+F1: ayuda rápida (en la partida detiene el reloj mientras está abierta). Solo Enter pasa a la siguiente sección (Ctrl y Espacio no, porque NVDA usa Ctrl para callar la voz). Retroceso: anterior. R: repetir. Escape: salir.
 - F6 y F7: bajar y subir la música. Shift+F6 y Shift+F7: bajar y subir los efectos.

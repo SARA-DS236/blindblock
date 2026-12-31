@@ -12,6 +12,7 @@ DEFAULTS = {
     "rival_alerts": "both",        # off, sound, speech, both
     "player_name": "",
     "last_address": "",            # última sala a la que se unió
+    "auto_update_check": True,     # al iniciar, buscar en GitHub si hay una versión nueva (solo avisa)
     "firewall_asked": False,       # ya se explicó (y se aceptó o se pidió no volver a preguntar) el permiso de red
 }
 RIVAL_ALERT_MODES = ["off", "sound", "speech", "both"]

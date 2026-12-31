@@ -14,7 +14,7 @@ APP = os.path.join(OUT, "Blindblock")
 # docs/ no se entrega: es información para quien programa y puede confundir a quien solo juega.
 NEXT_TO_EXE = ["assets", "locales", "libs", "README.md", "LEEME.md", "CHANGELOG.txt", "CAMBIOS.txt"]
 
-INSTRUCCIONES = """Blindblock 1.2, cómo empezar
+INSTRUCCIONES = """Blindblock 1.3, cómo empezar
 
 1. Descomprime TODA la carpeta (no ejecutes el programa desde dentro del zip).
 2. Abre Blindblock.exe. Si usas NVDA, ábrelo antes.
@@ -39,7 +39,7 @@ from cx_Freeze import Executable, setup
 
 setup(
     name="Blindblock",
-    version="1.2.0",
+    version="1.3.0",
     description="Blindblock, a Blankblock-based audiogame",
     options={"build_exe": {
         "build_exe": r"%(app)s",
@@ -49,7 +49,9 @@ setup(
         "include_msvcr": True,
         "silent": True,
     }},
-    executables=[Executable(r"%(main)s", base="gui", target_name="Blindblock.exe")],
+    executables=[Executable(r"%(main)s", base="gui", target_name="Blindblock.exe"),
+                 # El que reemplaza los archivos del juego al actualizar (ver blindblock/engine/updater_apply.py).
+                 Executable(r"%(helper)s", base="gui", target_name="Actualizador.exe")],
 )
 """
 
@@ -63,7 +65,8 @@ def main():
     shutil.rmtree(APP, ignore_errors=True)
     setup_path = os.path.join(OUT, "_setup_cx.py")
     with open(setup_path, "w", encoding="utf-8") as f:
-        f.write(SETUP % {"app": APP, "main": os.path.join(ROOT, "main.py")})
+        f.write(SETUP % {"app": APP, "main": os.path.join(ROOT, "main.py"),
+                         "helper": os.path.join(ROOT, "actualizador.py")})
     env = dict(os.environ, PYTHONPATH=os.path.join(ROOT, "src"))
     subprocess.run([sys.executable, setup_path, "build_exe"], check=True, cwd=ROOT, env=env)
     os.remove(setup_path)

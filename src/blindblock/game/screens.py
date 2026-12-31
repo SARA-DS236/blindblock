@@ -4,10 +4,12 @@ from ..core.config import DIFFICULTIES, DIFFICULTY_ORDER
 from ..data.saves import SLOTS, SaveError
 from ..data.settings import RIVAL_ALERT_MODES
 from ..engine.menu import Item, Menu, cycle
+from ..engine.updater import short_version as updater_short
 from ..engine.sounds import EVENTS
 from ..engine.textinput import TextInput
 from .online import OnlineMenu
 from .play import GameScreen, format_duration, slot_text
+from .update import UpdateScreen
 
 
 class ConfirmQuit(Menu):
@@ -43,6 +45,7 @@ class MainMenu(Menu):
             Item(lambda: self.tr("menu.main.scores"), lambda app: app.push(ScoresMenu())),
             Item(lambda: self.tr("menu.main.sounds"), lambda app: app.push(LearnSounds())),
             Item(lambda: self.tr("menu.main.options"), lambda app: app.push(OptionsMenu())),
+            Item(lambda: self.tr("menu.main.update"), lambda app: app.push(UpdateScreen())),
             # Autoría. Por ahora no hace nada al pulsarla: más adelante llevará a la página web de la autora.
             Item(lambda: self.tr("menu.main.author")),
             Item(lambda: self.tr("menu.main.quit"), lambda app: app.push(ConfirmQuit(default_yes=True))),
@@ -51,6 +54,15 @@ class MainMenu(Menu):
     def on_escape(self, app):
         app.play("menu_back")
         app.push(ConfirmQuit())
+
+    def update(self, app):
+        """La búsqueda automática de versión nueva corre en segundo plano; aquí se avisa una sola vez."""
+        check = getattr(app, "update_check", None)
+        if check is None or not check.done or getattr(app, "_update_announced", False):
+            return
+        app._update_announced = True
+        if check.info is not None and app.top is self:
+            app.say(app.t("update.available_hint", v=updater_short(check.info.version)), interrupt=False)
 
     def on_key(self, app, key):
         if key.char == "h":                             # como en el original: decir los récords
@@ -91,9 +103,10 @@ class OptionsMenu(Menu):
             self._toggle("options.announce", "announce_coordinates"),
             self._volume("options.music_volume", "music_volume"),
             self._volume("options.effects_volume", "effects_volume"),
-            self._toggle("options.visual", "visual_mode"),
+            self._toggle("options.visual", "visual_mode", self._visual_changed),
             Item(lambda: self.tr("options.rival_alerts"), self._alerts_action,
                  lambda: self.tr("alerts." + self.app.settings["rival_alerts"]), self._alerts_adjust),
+            self._toggle("options.auto_update", "auto_update_check"),
             Item(lambda: self.tr("options.player_name"), self._name_action, self._name_value),
             Item(lambda: self.tr("common.back"), lambda app: self.on_escape(app)),
         ]
@@ -144,7 +157,12 @@ class OptionsMenu(Menu):
             app.speech.enabled = True
         else:
             app.say(self.current().text())      # último mensaje antes de callar la voz
+            app.say(app.t("access.speech_hint"), interrupt=False)
             app.speech.enabled = False
+
+    def _visual_changed(self, app):
+        if not app.settings["visual_mode"]:
+            app.say(app.t("access.visual_hint"), interrupt=False)
 
     # --- volúmenes ---
     def _volume(self, label_key, setting):

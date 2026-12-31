@@ -70,6 +70,14 @@ def run():
     except Exception as e:                                     # noqa: BLE001
         good &= _line(lines, False, f"pygame: {e}")
 
+    # Actualizador (solo tiene sentido en el programa descargado)
+    if getattr(sys, "frozen", False):
+        from . import updater
+        helper = os.path.join(paths.app_root(), "Actualizador.exe")
+        good &= _line(lines, os.path.isfile(helper), "Actualizador.exe presente")
+        _line(lines, updater.can_write(paths.app_root()),
+              "se puede escribir en la carpeta del juego (necesario para actualizar solo)")
+
     # Carpeta de datos escribible
     try:
         with tempfile.NamedTemporaryFile(dir=paths.userdata(), delete=True):

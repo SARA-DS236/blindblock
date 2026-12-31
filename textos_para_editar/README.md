@@ -1,6 +1,6 @@
 # Blindblock
 By Sara DS.
-A puzzle audiogame based on Blankblock ( By Lighttech Interactive, 2006). It is played with sound and keyboard only, with a screen reader (NVDA) speaking every menu and message. There is also a visual mode for sighted players.
+A puzzle audiogame based on Blankblock ( By Lighttech Interactive, 2006). It's played with keyboard, mouse, and screen reader (NVDA) speaking every menu and message. There is also a visual mode for sighted players.
 
 ## How to play
 The board is a square full of pieces with a single hole. Your goal is to leave **one piece**.
@@ -44,11 +44,15 @@ If no screen reader is running, the game does not speak: it never uses the Windo
 ## Playing online
 One player creates a room from the Play online menu and the other joins by typing its address. It works on the same computer, in the same house or on a private network such as Radmin. The first time you create a room, a wizard explains the permission Windows needs and asks for it for you. Both players get the same board, whoever clears it first wins, and a rematch can be requested at the end. There is no pause, no saving and no records online. If you play over Radmin, whoever creates the room should allow the permission on every network. An antivirus or firewall from another brand (for example Norton) can block the connection even when Windows allows it: add Blindblock to its exceptions or turn it off for a moment while you play. If the connection drops in the middle of a race, the game tries to reconnect by itself for about 55 seconds and your rival can keep playing meanwhile. 
 
+## Updates
+Each time the game starts it looks on GitHub for a newer version. It only tells you; it never installs anything by itself. To install it, choose Check for updates in the main menu: the game downloads the new version, checks that the download is intact, closes, replaces its files and opens again, keeping your options, saved games and records. If something fails, nothing is changed or the previous version is restored. The search only contacts GitHub and sends nothing about you besides what any web page request sends. You can turn the search at startup off in Options. The game folder must be somewhere you can write, such as Documents. You can always download the latest version by hand from the game's page on GitHub.
+
 ## Cheating
 If a tool such as Cheat Engine is detected while you play, the game warns you and closes. The score is also checked against editing. This is a simple measure; in the online mode the server validates every move.
 
 ## If something goes wrong
 - If the screen reader does not speak, make sure NVDA is running before starting the game.
+- If the game stops speaking, or you cannot see the screen after changing visual mode, press Control, Shift and A. It turns on screen reader speech and visual mode, and works at any moment, even in the menus.
 - On an unexpected error the game says so out loud and saves the details in `userdata/crash.log`.
 - Your options, saved games and records are in the `userdata` folder. If you edit those files by hand, the game detects it and ignores them.
 
@@ -58,4 +62,4 @@ If a tool such as Cheat Engine is detected while you play, the game warns you an
 - Audio engine: OpenAL Soft (included, LGPL).
 - Libraries: pygame-ce, accessible_output2, soundfile, numpy and psutil.
 - Developed by Sara DS.
-- Thanks to Chopin and Dhegwork-adakly for testing the game and giving feedback to enhance this project.
+- Thanks to Arcadian, Chopin and Dhegwork-adakly for testing the game and giving feedback to enhance this project.
